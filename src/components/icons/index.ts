@@ -1,0 +1,7 @@
+export { CrmIcon }        from './CrmIcon'
+export { PropertyIcon }   from './PropertyIcon'
+export { SalesIcon }      from './SalesIcon'
+export { FinanceIcon }    from './FinanceIcon'
+export { HRIcon }         from './HRIcon'
+export { DocumentsIcon }  from './DocumentsIcon'
+export { ReportsIcon }    from './ReportsIcon'
