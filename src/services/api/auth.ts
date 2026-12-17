@@ -6,6 +6,8 @@ export interface AuthUser {
   email:       string
   role:        string
   permissions: string[]
+  /** Flat map: `${scope}:${moduleKey}:${context}` -> visible */
+  visibility:  Record<string, boolean>
 }
 
 export async function login(email: string, password: string): Promise<{ accessToken: string; user: AuthUser }> {

@@ -2,8 +2,9 @@ import { Calendar, ChevronRight, ArrowRight } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import {
   CrmIcon, PropertyIcon, SalesIcon, FinanceIcon,
-  HRIcon, DocumentsIcon, ReportsIcon,
+  HRIcon, DocumentsIcon, ReportsIcon, AdminIcon,
 } from '@/components/icons'
+import { useAuthStore } from '@/stores/authStore'
 import { cn } from '@/utils/cn'
 
 // ─── Building illustration (bottom-right decorative card) ──────────────────
@@ -134,6 +135,16 @@ const MODULES = [
     arrowBg: 'bg-reports',
     dotColor: 'bg-reports',
   },
+  {
+    id: 'admin',
+    title: 'Admin &\nSettings',
+    icon: <AdminIcon size={44} />,
+    features: ['User management', 'Roles & permissions', 'Audit log', 'System settings'],
+    href: '/admin',
+    bg: 'bg-admin-tint',
+    arrowBg: 'bg-admin',
+    dotColor: 'bg-admin',
+  },
 ]
 
 // ─── Module Card ────────────────────────────────────────────────────────────
@@ -197,12 +208,14 @@ function ModuleCard({ title, icon, features, href, bg, arrowBg, dotColor }: Modu
 
 // ─── Dashboard Page ─────────────────────────────────────────────────────────
 export function DashboardPage() {
+  const isVisible = useAuthStore(s => s.isVisible)
+  const visibleModules = MODULES.filter(m => isVisible('dashboard', m.id))
+
   return (
     <div className="space-y-6">
       {/* Page header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          {/* Grid icon matching screenshot */}
           <div className="w-8 h-8 grid grid-cols-2 gap-0.5 p-1">
             {[...Array(4)].map((_, i) => (
               <div key={i} className="rounded-sm bg-blue-500" />
@@ -211,7 +224,6 @@ export function DashboardPage() {
           <h2 className="text-2xl font-bold text-slate-800">Dashboard</h2>
         </div>
 
-        {/* This Month picker */}
         <button className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-lg
                            text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors shadow-sm">
           <Calendar size={15} className="text-slate-500" />
@@ -220,25 +232,35 @@ export function DashboardPage() {
         </button>
       </div>
 
-      {/* Module card grid: 4 cols row 1, then 3 cols + illustration row 2 */}
+      {/* Module card grid: 4 cols, up to 2 rows of 4 */}
       <div className="grid grid-cols-4 gap-5">
-        {/* Row 1 — 4 cards */}
-        {MODULES.slice(0, 4).map((m) => (
+        {visibleModules.slice(0, 4).map((m) => (
           <ModuleCard key={m.id} {...m} />
         ))}
       </div>
 
-      <div className="grid grid-cols-4 gap-5">
-        {/* Row 2 — 3 cards + building illustration */}
-        {MODULES.slice(4, 7).map((m) => (
-          <ModuleCard key={m.id} {...m} />
-        ))}
-
-        {/* Building illustration card */}
-        <div className="rounded-2xl overflow-hidden shadow-card border border-slate-100 min-h-[220px]">
-          <BuildingIllustration />
+      {visibleModules.length > 4 && (
+        <div className="grid grid-cols-4 gap-5">
+          {visibleModules.slice(4, 8).map((m) => (
+            <ModuleCard key={m.id} {...m} />
+          ))}
+          {/* Fill remaining slots with the building illustration */}
+          {visibleModules.slice(4).length < 4 && (
+            <div className="rounded-2xl overflow-hidden shadow-card border border-slate-100 min-h-[220px]">
+              <BuildingIllustration />
+            </div>
+          )}
         </div>
-      </div>
+      )}
+
+      {/* If 4 or fewer modules, show illustration beside them */}
+      {visibleModules.length <= 4 && visibleModules.length > 0 && (
+        <div className="grid grid-cols-4 gap-5">
+          <div className="rounded-2xl overflow-hidden shadow-card border border-slate-100 min-h-[220px]">
+            <BuildingIllustration />
+          </div>
+        </div>
+      )}
     </div>
   )
 }

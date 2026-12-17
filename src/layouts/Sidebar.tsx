@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, Users, Building2, CalendarCheck,
   DollarSign, UserCog, FolderOpen, BarChart3,
-  Settings, ChevronRight,
+  ShieldCheck, ChevronRight,
 } from 'lucide-react'
 import { cn } from '@/utils/cn'
 
@@ -70,7 +70,15 @@ const NAV: NavItem[] = [
       { label: 'Arrears',          href: '/reports/arrears' },
     ],
   },
-  { label: 'Settings',              icon: <Settings size={18} />,        href: '/settings' },
+  {
+    label: 'Admin',                  icon: <ShieldCheck size={18} />,     href: '/admin',
+    children: [
+      { label: 'User Management',    href: '/admin/users' },
+      { label: 'Roles & Permissions',href: '/admin/roles' },
+      { label: 'Audit Log',          href: '/admin/audit-log' },
+      { label: 'System Settings',    href: '/admin/settings' },
+    ],
+  },
 ]
 
 interface SidebarProps {

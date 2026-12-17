@@ -31,6 +31,8 @@ const config: Config = {
         'documents-tint':'#F0F9FF',
         'reports':       '#10B981',   // emerald – Reports & Analytics
         'reports-tint':  '#ECFDF5',
+        'admin':         '#2563EB',   // blue   – Admin & Settings
+        'admin-tint':    '#EFF6FF',
 
         // Status colors
         'status-available':  '#22C55E',

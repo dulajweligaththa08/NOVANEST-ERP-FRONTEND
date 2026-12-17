@@ -2,7 +2,7 @@ import { Routes, Route, Navigate, Outlet } from 'react-router-dom'
 import { DashboardLayout }        from '@/layouts/DashboardLayout'
 import { SectionLayout }          from '@/layouts/SectionLayout'
 import { SECTION_NAVS }           from '@/layouts/sectionNavs'
-import { RequireAuth }            from '@/app/RequireAuth'
+import { RequireAuth, RequirePermission } from '@/app/RequireAuth'
 import { LoginPage }              from '@/modules/auth/LoginPage'
 import { DashboardPage }          from '@/modules/dashboard/DashboardPage'
 import { BookingsPage }           from '@/modules/bookings/BookingsPage'
@@ -11,6 +11,11 @@ import { CustomerFileDashboard }  from '@/modules/customer-files/CustomerFileDas
 import { CustomerFileWizard }     from '@/modules/customer-files/CustomerFileWizard'
 import { CustomerFileHistory }    from '@/modules/customer-files/CustomerFileHistory'
 import { CustomerFileAuditLog }   from '@/modules/customer-files/CustomerFileAuditLog'
+import { AdminPage }              from '@/modules/admin/AdminPage'
+import { UsersPage }              from '@/modules/admin/UsersPage'
+import { RolesPage }              from '@/modules/admin/RolesPage'
+import { AuditLogPage }           from '@/modules/admin/AuditLogPage'
+import { SystemSettingsPage }     from '@/modules/admin/SystemSettingsPage'
 
 // ── Placeholder for pages not yet built ──────────────────────────────────────
 function PlaceholderPage({ title }: { title: string }) {
@@ -37,6 +42,7 @@ function ModuleLanding({
       topBarTitle={title}
       topBarSubtitle={subtitle}
       hideSidebar
+      backHref="/"
     >
       {children}
     </DashboardLayout>
@@ -142,6 +148,34 @@ export default function App() {
           <PlaceholderPage title="Settings — coming soon" />
         </ModuleLanding>
       } />
+      {/* ── Admin section (requires admin:access permission) ───────────────────── */}
+      <Route element={<RequirePermission permission="admin:access"><Outlet /></RequirePermission>}>
+        <Route path="/admin" element={
+          <ModuleLanding title="Admin & Settings" subtitle="Users, roles, permissions, audit logs and system configuration">
+            <AdminPage />
+          </ModuleLanding>
+        } />
+        <Route path="/admin/users" element={
+          <WorkingPage section="admin" topBarTitle="User Management" topBarSubtitle="Admin & Settings">
+            <UsersPage />
+          </WorkingPage>
+        } />
+        <Route path="/admin/roles" element={
+          <WorkingPage section="admin" topBarTitle="Roles & Permissions" topBarSubtitle="Admin & Settings">
+            <RolesPage />
+          </WorkingPage>
+        } />
+        <Route path="/admin/audit-log" element={
+          <WorkingPage section="admin" topBarTitle="Audit Log" topBarSubtitle="Admin & Settings">
+            <AuditLogPage />
+          </WorkingPage>
+        } />
+        <Route path="/admin/settings" element={
+          <WorkingPage section="admin" topBarTitle="System Settings" topBarSubtitle="Admin & Settings">
+            <SystemSettingsPage />
+          </WorkingPage>
+        } />
+      </Route>
 
       {/* ── Level 3: Working pages (contextual sidebar) ─────────────────── */}
 

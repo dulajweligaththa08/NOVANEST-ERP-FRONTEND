@@ -10,6 +10,7 @@ import {
   UserCog, CalendarDays, Umbrella, Banknote,
   FolderOpen, ShieldCheck,
   BarChart3, TrendingUp, AlertCircle, UserCheck,
+  Users2, KeyRound, ClipboardList, Settings2,
 } from 'lucide-react'
 import type { SectionNavItem } from './SectionLayout'
 
@@ -89,6 +90,17 @@ export const SECTION_NAVS: Record<string, {
       { label: 'Revenue',           href: '/reports/revenue',     icon: <TrendingUp size={15} /> },
       { label: 'Arrears',           href: '/reports/arrears',     icon: <AlertCircle size={15} /> },
       { label: 'Rep Performance',   href: '/reports/performance', icon: <UserCheck size={15} /> },
+    ],
+  },
+
+  admin: {
+    title: 'Admin & Settings',
+    parentHref: '/admin',
+    items: [
+      { label: 'User Management',    href: '/admin/users',           icon: <Users2 size={15} /> },
+      { label: 'Roles & Permissions',href: '/admin/roles',           icon: <KeyRound size={15} /> },
+      { label: 'Audit Log',          href: '/admin/audit-log',       icon: <ClipboardList size={15} /> },
+      { label: 'System Settings',    href: '/admin/settings',        icon: <Settings2 size={15} /> },
     ],
   },
 }
